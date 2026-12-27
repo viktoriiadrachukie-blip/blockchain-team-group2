@@ -17,6 +17,18 @@ Group 2: Viktoriia Drachuk, Rob Foran, Hoda
 - `REVOKE` — the issuer revokes a document.
 - Verify — anyone uploads a PDF and gets back: valid / tampered / revoked, who issued it, when, and who holds it now.
 
+**NFT protocol — "Trade Title Token" (TTT).** Each eBL is minted as one non-fungible token on our own chain. It is a native transaction type, not a smart contract, and follows the ERC-721 ideas of a unique ID, one owner and a transfer history.
+
+- *Token data:* `token_id` = SHA-256(issuer public key + document hash), `issuer`, `owner`, `doc_hash`, `doc_type`, `status` (active / surrendered / revoked). The PDF itself stays off-chain.
+- *Mint* (`ISSUE`): only a registered issuer can mint, and a `token_id` can exist only once.
+- *Transfer* (`TRANSFER`): must be signed by the current owner with the correct account nonce. Every node checks this before accepting the block, so a second transfer of the same eBL is rejected.
+- *Burn* (`SURRENDER`): the final holder gives up the token when the goods are released, and it can never be transferred again.
+- *Revoke* (`REVOKE`): the issuer can revoke an eBL only while it is still the owner, so it cannot cancel a title that a bank or buyer already holds.
+- *Queries:* `owner_of(token_id)`, `history(token_id)`, `verify(pdf)`.
+- *What is not an NFT:* certificates of origin and invoices are signed, non-transferable records linked to the eBL's `token_id`, because nobody "owns" and resells them.
+
+*Why an NFT and not a coin?* Coins are interchangeable, but each eBL represents one specific cargo, so its identity and chain of holders matter. *Limit:* the token stops double transfer of the same eBL. It cannot stop a dishonest issuer from minting a second eBL for the same cargo, so issuer registration is still needed.
+
 **Nodes = real roles.** Exporter, chamber of commerce / customs, bank. They don't fully trust each other, so no single party should run "the" database.
 
 **Demo.**
