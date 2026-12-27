@@ -44,6 +44,58 @@ Group 2: Viktoriia Drachuk, Rob Foran, Hoda
 
 **Why a distributed ledger?** It is the point of the exercise: show where a ledger beats a database (no trusted operator) and what it costs (energy, latency, probabilistic finality).
 
+## Idea C - Blockchain-Based Digital Forensics Chain of Custody
+
+### Project Idea
+
+A blockchain-based system for tracking digital forensic evidence throughout an investigation.
+
+The idea is to create a system where every time digital evidence is collected, accessed or transferred between investigators, a record of that activity is added to the blockchain. This would give everyone involved access to a shared history that is difficult to alter or manipulate.
+
+Rather than storing actual evidence files on the blockchain, we would store details such as evidence IDs, SHA-256 hashes, timestamps and information about who handled the evidence. The evidence would be stored off the blockchain, but details about its handling would be kept of the blockchain.
+
+This proposal follows the five minimum project requirements outlined in the assignment brief, covering the use case and participants, implementation and deployment, consensus mechanisms, NFT protocol, and evaluation of security, governance and wider implications.
+
+
+**Use Case, Participants and Trust**
+- The system would be designed for use by different parties involved in a digital investigation, such as police officers, forensic investigators and prosecutors.
+- Since these parties may belong to different organisations, having a shared and verifiable record could help reduce disputes about who handled evidence and whether it has been altered.
+
+**Implementation and Deployment**
+
+We would build a working prototype using Solidity (to write smart contracts) and Remix IDE (to compile, test, debug, and deploy blockchain smart contracts), deploying it on a private blockchain network or testnet.
+
+Some of the features we could implement include:
+- Registering new digital evidence.
+- Recording its SHA-256 hash.
+- Recording who collected and handled it.
+- Tracking transfers between investigators.
+- Viewing the evidence's full chain-of-custody history.
+- Checking whether evidence has been modified by comparing hashes.
+
+**Consensus Mechanism**
+- We would look at how the chosen blockchain validates transactions and adds them to the ledger. 
+- We would also compare its consensus mechanism with an alternative, looking at the advantages and disadvantages of each. (see PoW_vs_PoS_notes.md file)
+
+**Non-Fungible Asset (NFT) Protocol**
+
+- Each piece of registered evidence would be represented by a unique NFT using a standard such as ERC-721.
+- The NFT would act as a unique digital reference to the evidence record, rather than representing ownership of the actual evidence. This would allow each item to be individually identified and tracked.
+
+**Security, Governance and Wider Implications**
+We would consider some of the main challenges and limitations of the system, including:
+- **Security:** How to prevent unauthorised access and manipulation.
+- **Governance:** Who should have permission to register, access and transfer evidence.
+- **Transparency:** How the shared ledger makes evidence handling easier to audit.
+- **Immutability:** The benefits and limitations of keeping permanent records.
+- **Social and economic implications:** Privacy concerns, implementation costs and the potential value of blockchain in criminal investigations.
+
+**Expected Outcome**
+
+- By the end of the project, we aim to have a working prototype that demonstrates how blockchain could be used to improve the tracking and integrity of digital forensic evidence.
+- It would also give us an opportunity to explore the practical benefits and limitations of DLT in a real-world scenario.
+
+
 ## Suggested choice
 
 Idea A now contains Idea B's full technical core, with a real-world trade application on top. It keeps B's safe technical scope and adds a stronger problem statement for the Week 4 consensus discussion. If time runs short, we can deliver B's core first and add the document events afterwards.
